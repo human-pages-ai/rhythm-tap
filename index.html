@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Beat Tap</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; touch-action: none; }
+canvas { display: block; }
+</style>
+    <meta name="fc:miniapp" content='{"version":"1","imageUrl":"https://humanpages.ai/rhythm-tap/preview.png","button":{"title":"Play Beat Tap","action":{"type":"launch_frame","name":"Beat Tap","url":"https://humanpages.ai/rhythm-tap/","splashImageUrl":"https://humanpages.ai/rhythm-tap/icon.png","splashBackgroundColor":"#000000"}}}' />
+    <meta property="og:title" content="Beat Tap — LastTokens" />
+    <meta property="og:description" content="Tap to the rhythm beat" />
+    <meta property="og:image" content="https://humanpages.ai/rhythm-tap/preview.png" />
+    <meta property="og:type" content="website" />
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="game.js"></script>
+
+    <!-- Farcaster Mini App SDK -->
+    <script type="module">
+      import { sdk } from 'https://esm.sh/@farcaster/miniapp-sdk';
+      // Signal ready to dismiss splash screen
+      sdk.actions.ready().catch(() => {});
+      // Expose for optional use (share scores, etc)
+      window.farcasterSDK = sdk;
+    </script>
+</body>
+</html>
